@@ -119,7 +119,8 @@ def create_sales_order(data=None):
                     'source': "Shopify",
                     "source_customer_id": customer_id,
                     "customer_name": customer_name or customer_id,
-                    "customer_type": "Individual"
+                    "customer_type": "Individual",
+                    "customer_group": "Commercial"
                 }
             )
             cust_doc.insert(ignore_permissions=True)
