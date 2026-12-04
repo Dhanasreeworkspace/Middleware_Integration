@@ -56,7 +56,7 @@ from frappe.utils import now_datetime
 def create_sales_order(data=None):
     """Create a Customer if needed, then create a Draft Sales Order."""
 
-    if frappe.db.get_single_value("Middleware External Settings", "enable_order_sync") is False:
+    if frappe.db.get_single_value("Middleware External Settings", "enable_order_sync") == 0:
         return {"success": False, "message": "Order sync is disabled in Middleware External Settings."}
 
     if not data:
