@@ -184,9 +184,30 @@ def create_sales_order(data=None):
             "items": sales_order_items
         }
 
-        so_doc = frappe.get_doc(so_data)
-        so_doc.insert(ignore_permissions=True)
-        # frappe.db.commit()
+        existing_so = frappe.db.get_value(
+            "Sales Order",
+            {"po_no": so_data["po_no"], "docstatus": ["!=", 2]},
+            "name",
+            order_by="creation desc"
+        )
+
+        if existing_so:
+            old_so = frappe.get_doc("Sales Order", existing_so)
+
+            if old_so.docstatus == 1:
+                old_so.cancel()
+                so_doc = frappe.copy_doc(old_so)
+                so_doc.amended_from = old_so.name
+            else:
+                so_doc = old_so
+
+            so_doc.update(so_data)
+            so_doc.set("items", sales_order_items)
+            so_doc.save(ignore_permissions=True)
+
+        else:
+            so_doc = frappe.get_doc(so_data)
+            so_doc.insert(ignore_permissions=True)
 
         response = {
             "success": True,
@@ -215,3 +236,4 @@ def create_sales_order(data=None):
         sync_log.save(ignore_permissions=True)
         frappe.db.commit()
         raise
+
