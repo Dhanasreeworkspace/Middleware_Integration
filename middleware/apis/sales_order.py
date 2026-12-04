@@ -54,7 +54,7 @@ from frappe.utils import now_datetime
 
 @frappe.whitelist()
 def create_sales_order(data=None):
-    """Create a Customer if needed, then create a Draft Sales Order."""
+    """Create a Customer if needed, then create a Submitted Sales Order."""
 
     if frappe.db.get_single_value("Middleware External Settings", "enable_order_sync") == 0:
         return {"success": False, "message": "Order sync is disabled in Middleware External Settings."}
@@ -204,10 +204,13 @@ def create_sales_order(data=None):
             so_doc.update(so_data)
             so_doc.set("items", sales_order_items)
             so_doc.save(ignore_permissions=True)
+            if so_doc.docstatus == 0:
+                so_doc.submit()
 
         else:
             so_doc = frappe.get_doc(so_data)
             so_doc.insert(ignore_permissions=True)
+            so_doc.submit()
 
         response = {
             "success": True,
