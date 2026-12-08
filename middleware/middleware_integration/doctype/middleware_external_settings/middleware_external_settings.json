@@ -9,10 +9,10 @@
   "item_sync_authorization_token",
   "bulk_sync_endpoint",
   "bulk_sync_authorization_token",
-  "order_sync_endpoint",
-  "order_sync_token",
   "column_break_dosv",
-  "enable_order_sync"
+  "enable_order_sync",
+  "order_sync_endpoint",
+  "order_sync_token"
  ],
  "fields": [
   {
@@ -72,7 +72,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-08 10:42:38.701872",
+ "modified": "2026-12-08 14:35:28.727437",
  "modified_by": "Administrator",
  "module": "Middleware Integration",
  "name": "Middleware External Settings",
