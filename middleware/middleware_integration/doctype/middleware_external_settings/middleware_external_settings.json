@@ -1,6 +1,5 @@
 {
  "actions": [],
- "allow_rename": 1,
  "creation": "2026-07-03 15:56:45.634406",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -10,6 +9,8 @@
   "item_sync_authorization_token",
   "bulk_sync_endpoint",
   "bulk_sync_authorization_token",
+  "order_sync_endpoint",
+  "order_sync_token",
   "column_break_dosv",
   "enable_order_sync"
  ],
@@ -54,14 +55,24 @@
    "default": "0",
    "fieldname": "enable_order_sync",
    "fieldtype": "Check",
-   "label": "Enable Order Sync"
+   "label": "Enable Incoming Order Sync"
+  },
+  {
+   "fieldname": "order_sync_endpoint",
+   "fieldtype": "Data",
+   "label": "Order Sync Endpoint"
+  },
+  {
+   "fieldname": "order_sync_token",
+   "fieldtype": "Password",
+   "label": "Order Sync Token"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-11-17 10:59:15.963090",
+ "modified": "2026-12-08 10:42:38.701872",
  "modified_by": "Administrator",
  "module": "Middleware Integration",
  "name": "Middleware External Settings",

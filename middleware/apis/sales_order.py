@@ -88,7 +88,57 @@ def create_sales_order(data=None):
         if not isinstance(data, dict):
             frappe.throw("Invalid payload: expected a JSON object.")
 
+        action = (data.get("action") or "").strip().lower()
         order_details = data.get("order") or {}
+
+        po_no = (
+            data.get("po_no")
+            or order_details.get("po_no")
+            or order_details.get("order_number")
+        )
+
+        if action not in ("create", "update", "cancel"):
+            frappe.throw("Invalid action. Allowed actions: create, update, cancel.")
+
+        if not po_no:
+            frappe.throw("Missing required field: order_number or po_no.")
+
+        existing_so = frappe.db.get_value(
+            "Sales Order",
+            {"po_no": po_no},
+            "name",
+            order_by="creation desc"
+        )
+        if action == "create" and existing_so:
+            frappe.throw(f"Cannot create. Sales Order against {po_no} already exists")
+
+        if action in ("update", "cancel") and not existing_so:
+            frappe.throw(f"Cannot {action}. Sales Order {po_no} does not exist")
+
+        if action == "cancel":
+            so_doc = frappe.get_doc("Sales Order", existing_so)
+
+            if so_doc.docstatus != 1:
+                frappe.throw("Only submitted Sales Orders can be cancelled.")
+
+            so_doc.cancel()
+
+            response = {
+                "success": True,
+                "sales_order": so_doc.name,
+                "message": f"Sales Order {action} successful"
+            }
+
+            sync_log.update({
+                "document": so_doc.name,
+                "status": "Success",
+                "sync_time": now_datetime(),
+                "response_message": json.dumps(response, indent=2)
+            })
+            sync_log.save(ignore_permissions=True)
+            frappe.db.commit()
+            return response
+
         customer_details = data.get("customer") or {}
         items_data = data.get("items") or []
 
@@ -176,47 +226,38 @@ def create_sales_order(data=None):
                 or data.get("sales_channel")
             ),
             "set_warehouse": data.get("set_warehouse"),
-            "po_no": (
-                data.get("po_no")
-                or order_details.get("po_no")
-                or order_details.get("order_number")
-            ),
+            "po_no": po_no,
             "items": sales_order_items
         }
 
-        existing_so = frappe.db.get_value(
-            "Sales Order",
-            {"po_no": so_data["po_no"], "docstatus": ["!=", 2]},
-            "name",
-            order_by="creation desc"
-        )
-
-        if existing_so:
-            old_so = frappe.get_doc("Sales Order", existing_so)
-
-            if old_so.docstatus == 1:
-                old_so.cancel()
-                so_doc = frappe.copy_doc(old_so)
-                so_doc.amended_from = old_so.name
-            else:
-                so_doc = old_so
-
-            so_doc.update(so_data)
-            so_doc.set("items", sales_order_items)
-            so_doc.save(ignore_permissions=True)
-            if so_doc.docstatus == 0:
-                so_doc.submit()
-
-        else:
+        if action == "create":
             so_doc = frappe.get_doc(so_data)
             so_doc.insert(ignore_permissions=True)
             so_doc.submit()
+
+        elif action == "update":
+            old_so = frappe.get_doc("Sales Order", existing_so)
+
+            if old_so.docstatus != 1:
+                frappe.throw("Only submitted Sales Orders can be updated.")
+
+            old_so.cancel()
+
+            so_doc = frappe.copy_doc(old_so)
+            so_doc.amended_from = old_so.name
+            so_doc.update(so_data)
+            so_doc.set("items", sales_order_items)
+            so_doc.insert(ignore_permissions=True)
+            so_doc.submit()
+
+        else:
+            frappe.throw("Invalid action.")
 
         response = {
             "success": True,
             "sales_order": so_doc.name,
             "customer": customer,
-            "message": "Sales Order created successfully"
+            "message": f"Sales Order {action} successful"
         }
 
         # Middleware: Update Sync Log after successful creation
