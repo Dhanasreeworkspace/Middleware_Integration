@@ -68,10 +68,13 @@ def create_sales_order(data=None):
         request_payload = json.dumps(data, indent=2, default=str)
     except Exception:
         request_payload = str(data)
+    action = (
+        data.get("action") or ""
+    ).strip().lower() if isinstance(data, dict) else ""
 
     sync_log = frappe.get_doc({
         "doctype": "Middleware Sync Log",
-        "event": "create",
+        "event": action,
         "status": "Pending",
         "document_type": "Sales Order",
         "sync_type": "Single Document",
@@ -88,9 +91,7 @@ def create_sales_order(data=None):
         if not isinstance(data, dict):
             frappe.throw("Invalid payload: expected a JSON object.")
 
-        action = (data.get("action") or "").strip().lower()
         order_details = data.get("order") or {}
-
         po_no = (
             data.get("po_no")
             or order_details.get("po_no")
