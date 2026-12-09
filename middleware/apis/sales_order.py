@@ -106,7 +106,7 @@ def create_sales_order(data=None):
 
         existing_so = frappe.db.get_value(
             "Sales Order",
-            {"po_no": po_no},
+            {"sales_channel_order_ref": po_no},
             "name",
             order_by="creation desc"
         )
@@ -227,7 +227,7 @@ def create_sales_order(data=None):
                 or data.get("sales_channel")
             ),
             "set_warehouse": data.get("set_warehouse"),
-            "po_no": po_no,
+            "sales_channel_order_ref": po_no,
             "items": sales_order_items
         }
 
