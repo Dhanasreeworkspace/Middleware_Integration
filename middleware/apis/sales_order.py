@@ -142,6 +142,7 @@ def create_sales_order(data=None):
 
         customer_details = data.get("customer") or {}
         items_data = data.get("items") or []
+        payment_details = data.get("payment") or {}
 
         # Validate customer
         customer_id = customer_details.get("customer_id")
@@ -207,7 +208,15 @@ def create_sales_order(data=None):
                     order_details.get("delivery_date")
                     or data.get("delivery_date")
                 ),
-                "warehouse": warehouse_details.get("warehouse_name")
+                "warehouse": warehouse_details.get("warehouse_name"),
+                "line_item_id": item.get("line_item_id"),
+                "barcode": item.get("barcode"),
+                "is_installable": item.get("is_installable"),
+                "installation_type": item.get("installation_type"),
+                "installation_level": item.get("installation_level"),
+                "product_tags": item.get("product_tags"),
+                "gift_wrap": item.get("gift_wrap"),
+                "gift_message": item.get("gift_message")
             })
 
         # Create Sales Order
@@ -228,6 +237,10 @@ def create_sales_order(data=None):
             ),
             # "set_warehouse": data.get("set_warehouse"),
             "sales_channel_order_ref": po_no,
+            "sales_channel_order_status": order_details.get("status"),
+            "payment_method": payment_details.get("payment_method"),
+            "payment_status": payment_details.get("payment_status"),
+            "notes": order_details.get("notes"),
             "items": sales_order_items
         }
 
