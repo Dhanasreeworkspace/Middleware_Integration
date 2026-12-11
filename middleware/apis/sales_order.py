@@ -250,6 +250,8 @@ def create_sales_order(data=None):
             "country": delivery_address.get("country"),
             "latitude": delivery_address.get("latitude"),
             "longitude": delivery_address.get("longitude"),
+            "custom_contact_phone": delivery_address.get("contact_phone"),
+            "custom_contact_email": delivery_address.get("contact_email"),      
             "items": sales_order_items
         }
 
