@@ -143,6 +143,7 @@ def create_sales_order(data=None):
         customer_details = data.get("customer") or {}
         items_data = data.get("items") or []
         payment_details = data.get("payment") or {}
+        delivery_address = data.get("delivery_address") or {}
 
         # Validate customer
         customer_id = customer_details.get("customer_id")
@@ -241,6 +242,14 @@ def create_sales_order(data=None):
             "payment_method": payment_details.get("payment_method"),
             "payment_status": payment_details.get("payment_status"),
             "notes": order_details.get("notes"),
+            # Delivery Address Details
+            "address_line_1": delivery_address.get("address_line_1"),
+            "address_line_2": delivery_address.get("address_line_2"),
+            "city": delivery_address.get("city"),
+            "zone": delivery_address.get("zone"),
+            "country": delivery_address.get("country"),
+            "latitude": delivery_address.get("latitude"),
+            "longitude": delivery_address.get("longitude"),
             "items": sales_order_items
         }
 
