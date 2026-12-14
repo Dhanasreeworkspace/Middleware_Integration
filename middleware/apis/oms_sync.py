@@ -114,7 +114,7 @@ def build_oms_payload(so):
     ]))
 
     return {
-        "order_number": so.sales_channel_order_ref or so.po_no or so.name,
+        "order_number": so.sales_channel_order_ref,
         "erp_order_id": so.name,
         "transaction_date": str(so.transaction_date),
         "status": so.sales_channel_order_status,
