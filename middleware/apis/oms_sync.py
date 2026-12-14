@@ -52,10 +52,10 @@ def send_sales_order_to_oms(sales_order, sync_log_name):
         }
 
         endpoint = settings.order_sync_endpoint
-        token = settings.get_password("order_sync_token")
+        # token = settings.get_password("order_sync_token")
 
-        if token:
-            headers["Authorization"] = token
+        # if token:
+        #     headers["Authorization"] = token
 
         response = requests.post(
             endpoint,
@@ -103,8 +103,18 @@ def send_sales_order_to_oms(sales_order, sync_log_name):
 
 
 def build_oms_payload(so):
+    phone = so.get("custom_contact_phone")
+
+    address = ", ".join(filter(None, [
+        so.get("address_line_1"),
+        so.get("address_line_2"),
+        so.get("city"),
+        so.get("zone"),
+        so.get("country"),
+    ]))
+
     return {
-        "order_number": so.po_no or so.name,
+        "order_number": so.sales_channel_order_ref,
         "erp_order_id": so.name,
         "transaction_date": str(so.transaction_date),
         "status": so.sales_channel_order_status,
@@ -118,8 +128,8 @@ def build_oms_payload(so):
         "notes": so.notes,
         "customer": {
             "name": so.customer_name,
-            "phone": so.mobile_no,
-            "address": so.address
+            "phone": phone,
+            "address": address
         },
         "items": [
             {
