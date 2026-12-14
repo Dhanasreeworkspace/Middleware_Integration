@@ -11,6 +11,7 @@
   "bulk_sync_authorization_token",
   "column_break_dosv",
   "enable_order_sync",
+  "enable_oms_order_sync",
   "order_sync_endpoint",
   "order_sync_token"
  ],
@@ -60,19 +61,25 @@
   {
    "fieldname": "order_sync_endpoint",
    "fieldtype": "Data",
-   "label": "Order Sync Endpoint"
+   "label": "OMS Order Sync Endpoint"
   },
   {
    "fieldname": "order_sync_token",
    "fieldtype": "Password",
-   "label": "Order Sync Token"
+   "label": "OMS Order Sync Token"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_oms_order_sync",
+   "fieldtype": "Check",
+   "label": "Enable OMS Order Sync"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-08 14:35:28.727437",
+ "modified": "2026-12-14 14:54:49.997038",
  "modified_by": "Administrator",
  "module": "Middleware Integration",
  "name": "Middleware External Settings",
