@@ -211,6 +211,7 @@ def create_sales_order(data=None):
                 ),
                 "warehouse": warehouse_details.get("warehouse_name"),
                 "line_item_id": item.get("line_item_id"),
+                "external_product_id": item.get("item_id"),
                 "barcode": item.get("barcode"),
                 "is_installable": item.get("is_installable"),
                 "installation_type": item.get("installation_type"),
