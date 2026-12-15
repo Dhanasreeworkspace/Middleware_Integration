@@ -147,6 +147,7 @@ doc_events = {
     },
     "Sales Order": {
         "on_submit": "middleware.apis.oms_sync.sync_sales_order",
+        "on_cancel": "middleware.apis.oms_sync.sync_sales_order"
     }
 }
 

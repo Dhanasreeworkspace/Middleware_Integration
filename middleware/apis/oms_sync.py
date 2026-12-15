@@ -141,6 +141,7 @@ def build_oms_payload(so):
                 "image": item.image_url,
                 "quantity": item.qty,
                 "unit_price": item.rate,
+                "status": "cancelled" if so.docstatus == 2 else "active",
                 "is_installable": bool(item.is_installable),
                 "installation_type": item.installation_type,
                 "installation_level": item.installation_level,
