@@ -13,7 +13,7 @@ def sync_sales_order(doc, method=None):
 
     sync_log = frappe.get_doc({
         "doctype": "Middleware Sync Log",
-        "event": "create",
+        "event": "push",
         "document_type": "Sales Order",
         "document": doc.name,
         "sync_type": "Single Document",
