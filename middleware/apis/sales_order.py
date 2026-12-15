@@ -213,6 +213,7 @@ def create_sales_order(data=None):
                 "line_item_id": item.get("line_item_id"),
                 "external_product_id": item.get("item_id"),
                 "barcode": item.get("barcode"),
+                "image_url": item.get("image_url"),
                 "is_installable": item.get("is_installable"),
                 "installation_type": item.get("installation_type"),
                 "installation_level": item.get("installation_level"),
