@@ -145,9 +145,9 @@ doc_events = {
         "on_update": "middleware.apis.item_sync.item_updated",
         "on_trash": "middleware.apis.item_sync.item_deleted"
     },
-    # "Sales Order": {
-    #     "on_submit": "middleware.apis.oms_sync.sync_sales_order",
-    # }
+    "Sales Order": {
+        "on_submit": "middleware.apis.oms_sync.sync_sales_order",
+    }
 }
 
 # Scheduled Tasks

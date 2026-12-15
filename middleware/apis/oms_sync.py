@@ -52,10 +52,10 @@ def send_sales_order_to_oms(sales_order, sync_log_name):
         }
 
         endpoint = settings.order_sync_endpoint
-        # token = settings.get_password("order_sync_token")
+        token = settings.get_password("order_sync_token")
 
-        # if token:
-        #     headers["Authorization"] = token
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
 
         response = requests.post(
             endpoint,
